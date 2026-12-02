@@ -1,0 +1,1071 @@
+/* ==========================================================================
+   Auxtrat · página inicial (index.html)
+   Depende de base.css e tema-escuro.css.
+
+   Índice
+   1. Abertura (carrossel)
+   2. Acesso rápido
+   3. Números
+   4. Sobre nós
+   5. Soluções
+   6. Tecnologia
+   7. Comparativo
+   8. Diferenciais
+   9. Contato e formulário
+   10. Responsivo (até 900px)
+   11. Movimento reduzido
+   ========================================================================== */
+
+/* 1. Abertura (carrossel)
+   ========================================================================== */
+.abertura {
+  position: relative;
+  overflow: hidden;
+  height: 820px;
+  background: var(--cor-fundo-profundo);
+}
+
+.abertura__imagem,
+.abertura__sombra {
+  position: absolute;
+  inset: 0;
+}
+
+.abertura__imagem {
+  background-repeat: no-repeat;
+  background-size: cover;
+  will-change: opacity, transform;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.abertura__imagem--1 {
+  background-image: url("../../img/banner-01.jpg");
+  background-position: center 65%;
+  transform-origin: 60% 50%;
+}
+
+.abertura__imagem--2 {
+  background-image: url("../../img/banner-02.jpg");
+  background-position: center 55%;
+  opacity: 0;
+  transform-origin: 35% 60%;
+}
+
+.abertura__imagem--visivel {
+  opacity: 1;
+}
+
+/* carrossel.js liga esta classe na imagem do slide que está entrando */
+.abertura__imagem--1.abertura__imagem--movimento {
+  animation: movimento-esquerda 18s ease-out forwards;
+}
+
+.abertura__imagem--2.abertura__imagem--movimento {
+  animation: movimento-direita 18s ease-out forwards;
+}
+
+/* Botão de pausa: pequeno e apagado, só se destaca com o mouse ou o teclado */
+.abertura__pausa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: rgba(14, 18, 20, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+}
+
+.abertura__pausa:hover,
+.abertura__pausa:focus-visible {
+  opacity: 1;
+}
+
+.abertura__pausa-icone {
+  fill: currentColor;
+}
+
+.abertura__pausa-tocar,
+.abertura__pausa[aria-pressed="true"] .abertura__pausa-pausar {
+  display: none;
+}
+
+.abertura__pausa[aria-pressed="true"] .abertura__pausa-tocar {
+  display: inline;
+}
+
+/* Carrossel pausado: congela o movimento das imagens e a barra de progresso */
+.abertura--pausada .abertura__imagem--movimento,
+.abertura--pausada .abertura__progresso-barra--rodando {
+  animation-play-state: paused;
+}
+
+@keyframes movimento-esquerda {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.16) translate(-2.5%, -1.5%);
+  }
+}
+
+@keyframes movimento-direita {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.16) translate(2.5%, 1.5%);
+  }
+}
+
+.abertura__sombra {
+  background: linear-gradient(90deg, rgba(20, 24, 27, 0.75) 0%, rgba(20, 24, 27, 0.35) 55%, rgba(20, 24, 27, 0.55) 100%);
+}
+
+/* Numeração com o mesmo vidro fosco dos textos do hero */
+.abertura__contador {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  align-self: flex-start;
+  margin: 8px 0 0 16px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.abertura__total {
+  color: var(--cor-texto-discreto);
+  font-size: 16px;
+}
+
+/* Setas ao lado do botão de pausa, no mesmo estilo apagado */
+.abertura__controles {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.abertura__controle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: rgba(14, 18, 20, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+}
+
+.abertura__controle svg {
+  display: block;
+}
+
+.abertura__controle:hover,
+.abertura__controle:focus-visible {
+  opacity: 1;
+}
+
+.slide {
+  position: absolute;
+  right: 56px;
+  bottom: 150px;
+  left: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s 0.5s;
+}
+
+.slide--ativo {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s;
+}
+
+/* Título, texto e botão entram um depois do outro */
+.slide > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.slide--ativo > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.slide--ativo > :nth-child(1) {
+  transition-delay: 0.3s;
+}
+
+.slide--ativo > :nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+.slide--ativo > :nth-child(3) {
+  transition-delay: 0.7s;
+}
+
+.slide__titulo {
+  max-width: 880px;
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  text-wrap: balance;
+}
+
+.slide__texto {
+  max-width: 520px;
+  margin: 0;
+  color: var(--cor-texto-abertura);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.slide__botao {
+  padding-block: 14px;
+}
+
+/* Barra que mostra o tempo de cada slide (a duração vem de carrossel.js) */
+.abertura__progresso {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.abertura__progresso-barra {
+  display: block;
+  height: 100%;
+  background: var(--cor-destaque);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.abertura__progresso-barra--rodando {
+  animation: progresso var(--duracao, 5s) linear forwards;
+}
+
+@keyframes progresso {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 2. Acesso rápido
+   ========================================================================== */
+.acesso-rapido {
+  background: var(--cor-fundo-profundo);
+  border-bottom: 1px solid #2a3238;
+}
+
+.acesso-rapido__conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-block: 30px;
+}
+
+.acesso-rapido__rotulo {
+  color: var(--cor-texto-discreto);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+/* Os cinco atalhos ficam numa linha só; em telas estreitas eles quebram */
+.acesso-rapido__lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (min-width: 1100px) {
+  .acesso-rapido__lista {
+    flex-wrap: nowrap;
+  }
+}
+
+/* 3. Números
+   ========================================================================== */
+.numeros {
+  padding: 80px 0;
+}
+
+.numeros__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 0;
+}
+
+.numeros__item {
+  flex: 1 1 240px;
+  gap: 10px;
+  padding: 8px 28px;
+}
+
+.numeros__valor {
+  font-size: 52px;
+  letter-spacing: 0.06em;
+}
+
+.numeros__legenda {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+/* 4. Sobre nós
+   ========================================================================== */
+.sobre__colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.sobre__coluna {
+  display: flex;
+  flex: 1 1 440px;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sobre__coluna--texto {
+  gap: 24px;
+}
+
+.sobre__tempo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sobre__anos {
+  color: var(--cor-destaque);
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.sobre__tempo-legenda {
+  display: flex;
+  flex-direction: column;
+  color: var(--cor-texto-claro);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sobre__desde {
+  color: var(--cor-texto-discreto);
+}
+
+.sobre__texto {
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.sobre__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sobre__area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sobre__area-nome {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.sobre__foto {
+  width: 100%;
+  height: 220px;
+  margin-bottom: 12px;
+  object-fit: cover;
+  object-position: 30% 40%;
+  border-radius: 2px;
+  animation: panoramica 16s ease-in-out infinite alternate;
+}
+
+@keyframes panoramica {
+  from {
+    object-position: 20% 40%;
+  }
+
+  to {
+    object-position: 85% 40%;
+  }
+}
+
+.compromisso {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--cor-borda);
+  transition: background-color 0.2s ease;
+}
+
+.compromisso:hover {
+  background: rgba(3, 196, 235, 0.08);
+}
+
+.compromisso__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.compromisso__texto {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 5. Soluções
+   ========================================================================== */
+.solucoes {
+  padding: 110px 0 0;
+  background: var(--cor-fundo);
+}
+
+.solucoes__cabecalho {
+  padding-bottom: 56px;
+}
+
+.solucoes__paineis {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.solucoes__detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 64px 110px;
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.area__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.area__resumo {
+  align-self: center;
+  max-width: 760px;
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.area__produtos {
+  justify-content: center;
+}
+
+/* Painel selecionável de cada área */
+.painel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 480px;
+  padding: 32px 28px;
+  border: 0;
+  border-top: 3px solid #f0f0f0;
+  color: #fff;
+  font-family: inherit;
+  text-align: left;
+}
+
+.painel[aria-pressed="true"] {
+  border-top-color: var(--cor-destaque);
+}
+
+/* A foto fica numa camada própria para poder se mover sem afetar o texto */
+.painel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--foto) var(--posicao, 50% 50%) / cover no-repeat;
+  animation: painel-zoom 14s ease-in-out var(--atraso, 0s) infinite alternate;
+}
+
+@keyframes painel-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.painel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 24, 27, 0.55), rgba(20, 24, 27, 0.82));
+  transition: background 0.35s ease;
+}
+
+.painel:hover::before {
+  background: linear-gradient(180deg, rgba(20, 24, 27, 0.15), rgba(20, 24, 27, 0.6));
+}
+
+.painel > * {
+  position: relative;
+}
+
+.painel--agua {
+  --foto: url("../../img/banner-02.jpg");
+  --posicao: 0% 50%;
+  --atraso: 0s;
+}
+
+.painel--ar {
+  --foto: url("../../img/insuflador/insuflador-de-ar-tanques-e-silos.jpg");
+  --posicao: 100% 50%;
+  --atraso: -3s;
+}
+
+.painel--efluentes {
+  --foto: url("../../img/banner-01.jpg");
+  --posicao: 92% 50%;
+  --atraso: -6s;
+}
+
+.painel--alimenticio {
+  --foto: url("../../img/esteira/tunel-uvc-interior-luz-acesa.jpg");
+  --posicao: 25% 50%;
+  --atraso: -9s;
+}
+
+.painel--retrofit {
+  --foto: url("../../img/retrofit/retrofit-modulo-uvc-lampadas.jpg");
+  --posicao: 50% 50%;
+  --atraso: -12s;
+}
+
+/* Fundo de vidro fosco atrás dos textos, como no cabeçalho */
+.painel__nome,
+.painel__etiqueta {
+  align-self: flex-start;
+  background: rgba(14, 18, 20, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.painel__nome {
+  padding: 10px 14px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-align: left;
+}
+
+.painel__etiqueta {
+  padding: 14px 8px;
+}
+
+/* Cartão de produto */
+.produto {
+  flex: 1 1 260px;
+  max-width: 384px;
+}
+
+.produto__nome {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.produto__descricao {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.produto__link {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* 6. Tecnologia
+   ========================================================================== */
+.tecnologia__introducao {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.85;
+  text-align: center;
+}
+
+.assunto {
+  flex: 1 1 240px;
+}
+
+.assunto__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.assunto__descricao {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.assunto__link {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* 7. Comparativo
+   ========================================================================== */
+.comparativo__tabela {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.comparativo__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 24px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--cor-borda);
+  transition: background-color 0.2s ease;
+}
+
+.comparativo__linha:hover {
+  background: var(--cor-linha-hover);
+}
+
+.comparativo__linha--cabecalho {
+  align-items: stretch;
+  padding-block: 18px;
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.comparativo__linha--cabecalho:hover {
+  background: none;
+}
+
+.comparativo__coluna {
+  flex: 2 1 300px;
+}
+
+.comparativo__coluna--criterio {
+  flex: 1 1 170px;
+  color: var(--cor-texto-discreto);
+}
+
+.comparativo__coluna--uvc {
+  color: var(--cor-destaque);
+}
+
+.comparativo__coluna--cloro {
+  color: var(--cor-texto-desativado);
+}
+
+.comparativo__criterio {
+  flex: 1 1 170px;
+  min-width: 0;
+  color: var(--cor-titulo);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.comparativo__celula {
+  display: flex;
+  flex: 2 1 300px;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.comparativo__celula--uvc {
+  padding-inline: 14px;
+  background: var(--cor-destaque-suave);
+  border-left: 3px solid var(--cor-destaque);
+}
+
+.comparativo__marcador {
+  flex: none;
+  padding-top: 3px;
+}
+
+.icone--confirmado {
+  stroke-width: 2.6;
+}
+
+.icone--negado {
+  stroke: var(--cor-texto-desativado);
+  stroke-width: 2.2;
+}
+
+.comparativo__vantagem {
+  color: var(--cor-titulo);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.comparativo__limitacao {
+  color: var(--cor-texto-apagado);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.comparativo__ressalva a {
+  color: var(--cor-destaque);
+}
+
+.chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 36px 40px;
+  background: var(--cor-destaque);
+  color: var(--cor-fundo-profundo);
+}
+
+.chamada__texto {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+.chamada__titulo {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.chamada__descricao {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+.chamada__botao {
+  padding: 15px 32px;
+  background: var(--cor-fundo-profundo);
+  color: #fff;
+}
+
+/* 8. Diferenciais
+   ========================================================================== */
+.diferencial {
+  display: flex;
+  flex: 1 1 300px;
+  align-items: flex-start;
+  gap: 20px;
+  padding-block: 32px;
+}
+
+.diferencial__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.diferencial__texto {
+  margin: 8px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 9. Contato e formulário
+   ========================================================================== */
+.contato__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.contato__informacoes {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.contato__texto {
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.contato__dados {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 8px;
+  font-size: 16px;
+  font-style: normal;
+}
+
+.contato__rotulo {
+  color: var(--cor-destaque);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+}
+
+.contato__painel {
+  flex: 1 1 440px;
+  min-width: 0;
+  padding: 36px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-top: 2px solid var(--cor-destaque);
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.formulario__campo {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.formulario__campo--largo {
+  flex-basis: 100%;
+}
+
+.formulario__rotulo {
+  color: var(--cor-texto-claro);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.formulario__entrada {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  background: var(--cor-fundo-profundo);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 2px;
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 16px;
+}
+
+.formulario__entrada:focus-visible {
+  border-color: var(--cor-destaque);
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 1px;
+}
+
+.formulario__entrada[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+}
+
+textarea.formulario__entrada {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select.formulario__entrada option {
+  background: var(--cor-fundo-profundo);
+  color: var(--cor-texto);
+}
+
+.formulario__erro {
+  color: var(--cor-erro);
+  font-size: 13px;
+}
+
+.formulario__acoes {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.contato__whatsapp {
+  align-self: flex-start;
+}
+
+.formulario__enviar {
+  min-height: 48px;
+  padding: 15px 28px;
+  border: 0;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.formulario__aviso {
+  color: var(--cor-texto-discreto);
+  font-size: 13px;
+}
+
+.confirmacao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirmacao__titulo {
+  margin: 0;
+  font-size: 24px;
+}
+
+.confirmacao__texto {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.confirmacao__whatsapp {
+  align-self: flex-start;
+}
+
+.confirmacao__voltar {
+  align-self: flex-start;
+  padding: 13px 24px;
+  background: transparent;
+  border: 2px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+/* 10. Responsivo (até 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .abertura {
+    height: 680px;
+  }
+
+  .slide {
+    right: 24px;
+    bottom: 84px;
+    left: 24px;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .slide__titulo {
+    font-size: 30px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* 11. Movimento reduzido
+   ========================================================================== */
+/* O hero anima sempre (pedido do cliente); o botão "Pausar" permite parar a troca.
+   Os demais movimentos decorativos respeitam a preferência do sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .painel::after,
+  .sobre__foto {
+    animation: none;
+  }
+
+  .painel::before {
+    transition: none;
+  }
+}

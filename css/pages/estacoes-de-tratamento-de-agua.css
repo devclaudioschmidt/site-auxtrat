@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Auxtrat · produto: estações de tratamento de água
+   Depende de base.css, tema-escuro.css e pagina-produto.css.
+
+   Índice
+   1. Atalhos
+   2. Etapas
+   3. Tipos de estação
+   4. Ficha técnica
+   5. Responsivo (até 900px)
+   ========================================================================== */
+
+/* 1. Atalhos
+   ========================================================================== */
+.atalhos {
+  background: var(--cor-fundo-profundo);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.atalhos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 16px;
+  padding-block: 30px;
+}
+
+/* 2. Etapas
+   ========================================================================== */
+/* Quatro etapas na mesma linha em telas largas */
+.etapas__item {
+  flex-basis: 240px;
+}
+
+/* 3. Tipos de estação
+   ========================================================================== */
+.estacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+/* Alterna o lado da foto */
+.estacao--invertida {
+  flex-direction: row-reverse;
+}
+
+.estacao__texto,
+.estacao__figura {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.estacao__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.titulo-secao--estacao {
+  font-size: 30px;
+  letter-spacing: 0.12em;
+}
+
+.estacao__paragrafo {
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.estacao__aplicacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.estacao__aplicacao {
+  padding: 8px 14px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-claro);
+  font-size: 13px;
+}
+
+.estacao__ficha {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.estacao__figura {
+  margin: 0;
+}
+
+/* A foto aparece inteira, sem cortes */
+.estacao__imagem {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.estacao__legenda {
+  margin-top: 14px;
+  color: var(--cor-texto-discreto);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 4. Ficha técnica
+   ========================================================================== */
+.ficha__figura {
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+}
+
+.tabela--etac {
+  min-width: 860px;
+}
+
+.tabela--etac col { width: 19%; }
+.tabela--etac col:first-child { width: 24%; }
+
+/* 5. Responsivo (até 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .estacao {
+    gap: 32px;
+  }
+}

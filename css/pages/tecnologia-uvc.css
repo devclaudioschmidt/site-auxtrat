@@ -1,0 +1,737 @@
+/* ==========================================================================
+   Auxtrat · "O que é UV-C?" (tema claro)
+   Depende de base.css.
+
+   Índice
+   1. Variáveis
+   2. Elementos e tipografia
+   3. Cabeçalho
+   4. Abertura
+   5. Botões
+   6. Seções
+   7. Espectro
+   8. Como desinfeta
+   9. Microrganismos e doses
+   10. Aplicações
+   11. Lâmpadas
+   12. Vantagens
+   13. Chamada final
+   14. Responsivo (até 760px)
+   15. Movimento reduzido
+   ========================================================================== */
+
+/* 1. Variáveis
+   ========================================================================== */
+:root {
+  --cor-marinho: #0e3452;
+  --cor-azul: #1f5b8c;
+  --cor-azul-claro: #e3eef6;
+  --cor-ciano: #03c4eb;
+  --cor-verde: #3f7a2a;
+  --cor-verde-foco: #6c9d3b;
+  --cor-verde-escuro: #173d12;
+  --cor-verde-fundo: #e8f3e6;
+
+  --cor-fundo: #f6f8fa;
+  --cor-superficie: #fff;
+  --cor-borda: #dde4eb;
+
+  --cor-texto-secundario: #4a5b6c;
+  --cor-texto-sobre-escuro: #c3d2df;
+
+  /* Rodapé (consumidas por base.css) */
+  --rodape-fundo: #0a2236;
+  --rodape-texto: var(--cor-texto-sobre-escuro);
+  --rodape-borda: #1b3f5e;
+}
+
+/* 2. Elementos e tipografia
+   ========================================================================== */
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-marinho);
+  font-family: Manrope, system-ui, sans-serif;
+  line-height: 1.55;
+  animation: surgir 0.6s ease both;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0.001;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+a {
+  color: var(--cor-azul);
+}
+
+a:hover {
+  color: var(--cor-marinho);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cor-verde-foco);
+  outline-offset: 2px;
+}
+
+/* 3. Cabeçalho
+   ========================================================================== */
+.cabecalho {
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 18px;
+}
+
+.cabecalho__marca {
+  display: flex;
+}
+
+.cabecalho__logo {
+  display: block;
+  width: auto;
+  height: 56px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu__link {
+  padding: 10px 14px;
+  color: var(--cor-marinho);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.menu__link:hover {
+  background: #e8f0f6;
+  text-decoration: none;
+}
+
+.menu__link[aria-current="page"] {
+  border-bottom: 3px solid var(--cor-verde);
+}
+
+.menu__botao {
+  margin-left: 8px;
+  padding: 12px 22px;
+}
+
+/* 4. Abertura
+   ========================================================================== */
+.abertura {
+  background: linear-gradient(120deg, var(--cor-marinho) 0%, var(--cor-azul) 100%);
+  color: #fff;
+}
+
+.abertura__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-block: 72px 80px;
+}
+
+.trilha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--cor-texto-sobre-escuro);
+  font-size: 14px;
+}
+
+.trilha a,
+.trilha a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.abertura__titulo {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.abertura__texto {
+  max-width: 760px;
+  margin: 0;
+  color: var(--cor-azul-claro);
+  font-size: 21px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.abertura__acoes {
+  padding-top: 6px;
+}
+
+/* 5. Botões
+   ========================================================================== */
+.botao {
+  border-radius: 8px;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.botao:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.botao:active {
+  transform: none;
+}
+
+.botao--primario {
+  background: var(--cor-azul);
+  color: #fff;
+}
+
+.botao--primario:hover {
+  background: var(--cor-verde);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(14, 52, 82, 0.25);
+}
+
+.botao--claro,
+.botao--contorno {
+  padding: 15px 28px;
+}
+
+.botao--claro {
+  background: #fff;
+  color: var(--cor-marinho);
+}
+
+.botao--claro:hover {
+  background: var(--cor-ciano);
+  color: var(--cor-marinho);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.botao--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: #25d366;
+  color: #0b1f12;
+}
+
+.botao--whatsapp:hover {
+  background: #fff;
+  color: var(--cor-marinho);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+}
+
+.botao__icone {
+  flex: none;
+  fill: currentColor;
+}
+
+.botao--contorno {
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.botao--contorno:hover {
+  background: #fff;
+  color: var(--cor-marinho);
+}
+
+/* 6. Seções
+   ========================================================================== */
+.secao {
+  padding: 80px 0;
+}
+
+.secao--branca {
+  background: var(--cor-superficie);
+}
+
+.secao--compacta {
+  padding-block: 72px;
+}
+
+.secao__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.secao__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+
+.sobretitulo {
+  color: var(--cor-azul);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.titulo-secao {
+  margin: 0;
+  color: var(--cor-marinho);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.texto-apoio {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+/* 7. Espectro
+   ========================================================================== */
+.espectro {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+}
+
+.espectro__faixa {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 18px 14px;
+}
+
+.espectro__faixa strong {
+  font-size: 17px;
+}
+
+.espectro__faixa span {
+  font-size: 13px;
+}
+
+/* A largura de cada faixa representa o seu intervalo no espectro */
+.espectro__faixa--uvc {
+  flex: 4 1 0;
+  background: var(--cor-marinho);
+  color: #fff;
+}
+
+.espectro__faixa--uvb {
+  flex: 2 1 0;
+  background: #4f7699;
+  color: #fff;
+}
+
+.espectro__faixa--uva {
+  flex: 2 1 0;
+  background: #9db5cb;
+  color: var(--cor-marinho);
+}
+
+.espectro__faixa--visivel {
+  flex: 5 1 0;
+  background: linear-gradient(90deg, #f3e3a8, #f0b98d, #e58e8e);
+  color: #3a2a1e;
+}
+
+.germicida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 40px;
+}
+
+.germicida__destaque,
+.germicida__explicacao {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.germicida__destaque {
+  padding: 20px 24px;
+  background: var(--cor-verde-fundo);
+  border: 1px solid #bcd9b5;
+  border-radius: 12px;
+}
+
+.germicida__destaque strong {
+  color: var(--cor-verde-escuro);
+}
+
+.germicida__destaque p {
+  margin: 6px 0 0;
+  color: #2f5f20;
+}
+
+.germicida__explicacao {
+  margin: 0;
+  color: #3a4b5c;
+}
+
+/* 8. Como desinfeta
+   ========================================================================== */
+.passo {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 28px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+}
+
+.passo__numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--cor-marinho);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.passo__titulo {
+  margin: 0;
+  font-size: 20px;
+}
+
+.reducao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  padding: 24px 28px;
+  background: var(--cor-marinho);
+  border-radius: 14px;
+  color: #fff;
+}
+
+.reducao__valor {
+  color: #5fd8f5;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.reducao__texto {
+  flex: 1 1 320px;
+  min-width: 0;
+  color: #d6e4f0;
+}
+
+/* 9. Microrganismos e doses
+   ========================================================================== */
+.microrganismos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.microrganismos__item {
+  padding: 10px 20px;
+  background: var(--cor-azul-claro);
+  border-radius: 999px;
+  color: var(--cor-marinho);
+  font-weight: 700;
+}
+
+.doses {
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+}
+
+.doses__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--cor-borda);
+  transition: background-color 0.2s ease;
+}
+
+.doses__linha:hover {
+  background: #f7fafc;
+}
+
+.doses__linha--cabecalho,
+.doses__linha--cabecalho:hover {
+  background: #f2f5f8;
+}
+
+.doses__linha--cabecalho {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.doses__nome {
+  flex: 2 1 220px;
+  min-width: 0;
+}
+
+.doses__valor {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+
+.doses__nota {
+  font-size: 14px;
+}
+
+/* 10. Aplicações
+   ========================================================================== */
+.aplicacao {
+  display: flex;
+  flex: 1 1 250px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 28px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.aplicacao:hover {
+  border-color: var(--cor-azul);
+  box-shadow: 0 14px 30px rgba(14, 52, 82, 0.14);
+  transform: translateY(-4px);
+}
+
+.aplicacao__titulo {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.aplicacao__texto {
+  font-size: 15px;
+}
+
+/* 11. Lâmpadas
+   ========================================================================== */
+.lampada {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 32px;
+  border-radius: 16px;
+}
+
+.lampada--baixa {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.lampada--media {
+  background: var(--cor-verde-fundo);
+  color: var(--cor-verde-escuro);
+}
+
+.lampada__titulo {
+  margin: 0;
+  font-size: 24px;
+}
+
+.lampada__caracteristicas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-marcado {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.item-marcado__selo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--cor-verde);
+  border-radius: 50%;
+}
+
+.item-marcado__icone {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 12. Vantagens
+   ========================================================================== */
+.vantagens {
+  gap: 16px;
+}
+
+.vantagem {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 20px 22px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+}
+
+.vantagens__comparativo {
+  font-weight: 700;
+}
+
+/* Perguntas frequentes */
+.pergunta {
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+}
+
+.pergunta + .pergunta {
+  margin-top: 12px;
+}
+
+.pergunta__titulo {
+  padding: 18px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pergunta__titulo:focus-visible {
+  outline: 3px solid var(--cor-verde-foco);
+  outline-offset: 2px;
+}
+
+.pergunta__resposta {
+  margin: 0;
+  padding: 0 24px 20px;
+  color: var(--cor-texto-secundario);
+}
+
+/* 13. Chamada final
+   ========================================================================== */
+.chamada {
+  padding: 0 0 88px;
+}
+
+.chamada__caixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  padding: 48px;
+  background: var(--cor-marinho);
+  border-radius: 20px;
+  color: #fff;
+}
+
+.chamada__texto {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+.chamada__titulo {
+  margin: 0 0 8px;
+  font-size: 32px;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.chamada__descricao {
+  margin: 0;
+  color: var(--cor-texto-sobre-escuro);
+}
+
+/* 14. Responsivo (até 760px)
+   ========================================================================== */
+@media (max-width: 760px) {
+  .abertura__titulo {
+    font-size: 36px;
+  }
+
+  .titulo-secao,
+  .chamada__titulo {
+    font-size: 28px;
+  }
+}
+
+/* 15. Movimento reduzido
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+
+  .botao,
+  .menu__link,
+  .aplicacao {
+    transition: none;
+  }
+
+  .botao:hover,
+  .aplicacao:hover {
+    transform: none;
+  }
+}

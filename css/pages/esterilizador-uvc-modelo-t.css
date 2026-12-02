@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Auxtrat · produto: esterilizadores UV-C modelo T
+   Depende de base.css, tema-escuro.css e pagina-produto.css.
+
+   Índice
+   1. Aplicações
+   2. Modelos
+   3. Tabelas
+   4. Construção
+   5. Unidade de potência
+   6. Instalação e manutenção
+   7. Reposição
+   ========================================================================== */
+
+/* 1. Aplicações
+   ========================================================================== */
+.aplicacao {
+  flex: 1 1 250px;
+  padding-block: 32px;
+}
+
+.aplicacao__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+/* 2. Modelos
+   ========================================================================== */
+.modelo {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.modelo__figura {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 360px;
+  padding: 16px;
+  background: var(--cor-fundo-imagem);
+  border-radius: 2px;
+}
+
+/* A altura de cada imagem é proporcional à altura real do modelo */
+.modelo__imagem {
+  display: block;
+  width: auto;
+  object-fit: contain;
+}
+
+.modelo__imagem--18w {
+  height: 182px;
+}
+
+.modelo__imagem--36w {
+  height: 267px;
+}
+
+.modelo__imagem--55-95w {
+  height: 338px;
+}
+
+.modelo__potencia {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.modelo__medidas {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.modelo__codigos {
+  margin: 4px 0 0;
+  color: var(--cor-destaque);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* 3. Tabelas
+   ========================================================================== */
+.tabela--modelos {
+  min-width: 900px;
+}
+
+.tabela--modelos th,
+.tabela--modelos td {
+  padding-block: 16px;
+}
+
+/* Larguras das colunas */
+.tabela--modelos col:nth-child(1) { width: 24.5%; }
+.tabela--modelos col:nth-child(2) { width: 15.2%; }
+.tabela--modelos col:nth-child(3) { width: 17.2%; }
+.tabela--modelos col:nth-child(4) { width: 13.2%; }
+.tabela--modelos col:nth-child(5) { width: 15.2%; }
+.tabela--modelos col:nth-child(6) { width: 14.7%; }
+
+.tabela--lampadas col:nth-child(1) { width: 26%; }
+.tabela--lampadas col:nth-child(2) { width: 31.5%; }
+.tabela--lampadas col:nth-child(3) { width: 42.5%; }
+
+.tabela--lampadas tbody th {
+  color: inherit;
+  font-weight: 400;
+}
+
+.tabela--pecas col:nth-child(1) { width: 65%; }
+.tabela--pecas col:nth-child(2) { width: 35%; }
+
+.tabela--pecas tbody th {
+  color: inherit;
+  font-weight: 400;
+}
+
+/* 4. Construção
+   ========================================================================== */
+.construcao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.construcao__figura {
+  display: flex;
+  flex: 0 1 380px;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  background: var(--cor-fundo-imagem);
+}
+
+.construcao__imagem {
+  display: block;
+  width: auto;
+  height: 560px;
+  object-fit: contain;
+}
+
+.construcao__componentes {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 5. Unidade de potência
+   ========================================================================== */
+.potencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.potencia__figura {
+  flex: 0 1 520px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  background: var(--cor-fundo-imagem);
+}
+
+.potencia__imagem {
+  display: block;
+  width: auto;
+  height: 230px;
+  margin: 0 auto;
+}
+
+.potencia__texto {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.potencia__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.potencia__paragrafo {
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* 6. Instalação e manutenção
+   ========================================================================== */
+.seguranca {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 28px;
+  background: var(--cor-fundo-profundo);
+  border: 1px solid var(--cor-borda);
+  border-left: 3px solid var(--cor-destaque);
+}
+
+.seguranca__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.seguranca__lista {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--cor-texto-corpo);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 7. Reposição
+   ========================================================================== */
+.reposicao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.reposicao__grupo {
+  display: flex;
+  flex: 1 1 440px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.reposicao__titulo {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.reposicao__nota {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.reposicao__link {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}

@@ -1,0 +1,601 @@
+/* ==========================================================================
+   Auxtrat · tema escuro
+   Componentes compartilhados pelas páginas escuras (início e modelo T).
+   Carregar depois de base.css e antes do CSS da página.
+
+   Índice
+   1. Variáveis
+   2. Elementos e tipografia
+   3. Cabeçalho e menu
+   4. Elementos laterais da abertura
+   5. Seções
+   6. Botões e links
+   7. Cartões, colunas e notas
+   8. Responsivo (até 900px)
+   9. Movimento reduzido
+   ========================================================================== */
+
+/* 1. Variáveis
+   ========================================================================== */
+:root {
+  /* Cores de destaque */
+  --cor-destaque: #03c4eb;
+  --cor-destaque-suave: rgba(3, 196, 235, 0.1);
+  --cor-erro: #ff8a80;
+
+  /* Fundos */
+  --cor-fundo: #1c2023;
+  --cor-fundo-profundo: #14181b;
+  --cor-superficie: #23282c;
+  --cor-superficie-hover: #2a3136;
+  --cor-linha-hover: #292f34;
+  --cor-fundo-imagem: #f2f5f8;
+  --cor-vidro: rgba(14, 18, 20, 0.72);
+
+  /* Bordas */
+  --cor-borda: #2f383f;
+  --cor-borda-forte: #3a4650;
+  --cor-borda-campo: #3f4b54;
+  --cor-borda-vidro: rgba(255, 255, 255, 0.14);
+
+  /* Textos, do mais claro para o mais apagado */
+  --cor-titulo: #fff;
+  --cor-texto: #e6ebee;
+  --cor-texto-abertura: #dce4e9;
+  --cor-texto-claro: #c9d4db;
+  --cor-texto-corpo: #b8c4cc;
+  --cor-texto-secundario: #a9b6bf;
+  --cor-texto-discreto: #8fa0ab;
+  --cor-texto-apagado: #7f8f9a;
+  --cor-texto-desativado: #6f7f8a;
+
+  /* Fontes */
+  --fonte-texto: Montserrat, system-ui, sans-serif;
+  --fonte-titulo: Oswald, Impact, sans-serif;
+
+  /* Medidas */
+  --altura-cabecalho: 102px;
+  --largura-bloco-lateral: 260px;
+
+  /* Rodapé (consumidas por base.css) */
+  --rodape-fundo: var(--cor-fundo-profundo);
+  --rodape-texto: var(--cor-texto-secundario);
+  --rodape-borda: var(--cor-borda);
+}
+
+/* 2. Elementos e tipografia
+   ========================================================================== */
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: var(--altura-cabecalho);
+}
+
+.display {
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+}
+
+/* 3. Cabeçalho e menu
+   ========================================================================== */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+}
+
+.cabecalho__marca,
+.cabecalho__barra {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--altura-cabecalho);
+  background: var(--cor-vidro);
+  border-bottom: 1px solid var(--cor-borda-vidro);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cabecalho__marca {
+  flex: none;
+  width: var(--largura-bloco-lateral);
+  padding: 0 32px;
+}
+
+.cabecalho__logo {
+  display: block;
+  width: auto;
+  height: 64px;
+}
+
+.cabecalho__barra {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding: 0 56px 0 48px;
+}
+
+.cabecalho__contato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.cabecalho__contato .cabecalho__whatsapp {
+  gap: 8px;
+  padding: 9px 18px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.cabecalho__telefone {
+  color: var(--cor-texto-claro);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.menu {
+  display: flex;
+  gap: 36px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.menu__link {
+  transition: color 0.2s ease;
+}
+
+.menu__link:hover,
+.menu__link[aria-current] {
+  color: var(--cor-destaque);
+}
+
+.menu-botao {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 22px;
+}
+
+/* Vidro fosco atrás dos textos das aberturas (mesmo estilo dos painéis) */
+.slide__texto,
+.abertura__texto {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 16px 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.abertura__texto {
+  align-self: flex-start;
+}
+
+@media (max-width: 700px) {
+  .slide__texto,
+  .abertura__texto {
+    padding: 12px 14px;
+  }
+}
+
+/* 4. Elementos laterais da abertura
+   ========================================================================== */
+.bloco-lateral {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--largura-bloco-lateral);
+}
+
+.bloco-lateral__espaco {
+  height: var(--altura-cabecalho);
+}
+
+.bloco-lateral__caixa {
+  padding: 20px 32px 28px;
+  background: var(--cor-fundo-profundo);
+}
+
+.bloco-lateral__destaque {
+  color: var(--cor-destaque);
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.trilho {
+  position: absolute;
+  top: 260px;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 80px;
+}
+
+.trilho__traco {
+  width: 1px;
+  height: 48px;
+  background: var(--cor-destaque);
+}
+
+.texto-vertical {
+  color: var(--cor-texto-claro);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* 5. Seções
+   ========================================================================== */
+.secao {
+  padding: 110px 0;
+}
+
+/* Linhas verticais decorativas */
+.secao--grade {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20% 100%;
+}
+
+.secao__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.secao__cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.sobretitulo {
+  color: var(--cor-destaque);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+}
+
+.titulo-secao {
+  margin: 0;
+  color: var(--cor-titulo);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-wrap: balance;
+}
+
+/* Título maior, usado nas chamadas de contato */
+.titulo-secao--chamada {
+  font-size: 38px;
+  letter-spacing: 0.14em;
+}
+
+.titulo-secao__destaque {
+  color: var(--cor-destaque);
+}
+
+/* 6. Botões e links
+   ========================================================================== */
+.botao {
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.botao:hover {
+  background: #fff;
+  color: var(--cor-fundo-profundo);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.botao--primario {
+  padding: 15px 34px;
+  background: var(--cor-destaque);
+  color: var(--cor-fundo-profundo);
+}
+
+.botao--contorno {
+  padding: 13px 32px;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+/* Botão que abre uma conversa no WhatsApp */
+.botao--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: #25d366;
+  color: #0b1f12;
+}
+
+.botao__icone {
+  flex: none;
+  fill: currentColor;
+}
+
+.link-hover {
+  transition: color 0.2s ease;
+}
+
+.link-hover:hover {
+  color: var(--cor-destaque);
+}
+
+.link-acao {
+  color: var(--cor-destaque);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* 7. Cartões, colunas e notas
+   ========================================================================== */
+.grade-cartoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.cartao {
+  min-width: 0;
+  padding: 28px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cartao:hover {
+  background: var(--cor-superficie-hover);
+  border-color: var(--cor-destaque);
+  transform: translateY(-4px);
+}
+
+.cartao--destaque {
+  border-top: 2px solid var(--cor-destaque);
+}
+
+.cartao--coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Coluna com filete à esquerda (números e etapas) */
+.coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--cor-borda);
+}
+
+.coluna__valor {
+  color: var(--cor-destaque);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.icone {
+  fill: none;
+  stroke: var(--cor-destaque);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nota {
+  margin: 0;
+  color: var(--cor-texto-discreto);
+  font-size: 13px;
+}
+
+/* Link dentro de texto corrido */
+.link-texto {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.link-texto:hover {
+  text-decoration: underline;
+}
+
+/* Etiquetas de atalho */
+.etiqueta {
+  padding: 11px 22px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  color: var(--cor-texto);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.etiqueta:hover {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-fundo-profundo);
+}
+
+/* Perguntas frequentes */
+.pergunta {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+}
+
+.pergunta + .pergunta {
+  margin-top: 12px;
+}
+
+.pergunta__titulo {
+  padding: 18px 24px;
+  color: var(--cor-titulo);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pergunta__titulo:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+.pergunta__resposta {
+  margin: 0;
+  padding: 0 24px 20px;
+  color: var(--cor-texto-corpo);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* 8. Responsivo (até 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  :root {
+    --altura-cabecalho: 72px;
+  }
+
+  .cabecalho {
+    background: rgba(14, 18, 20, 0.92);
+  }
+
+  .cabecalho__marca,
+  .cabecalho__barra {
+    background: transparent;
+    border-bottom: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .cabecalho__marca {
+    width: auto;
+    padding: 14px 20px;
+  }
+
+  .cabecalho__logo {
+    height: 44px;
+  }
+
+  .cabecalho__barra {
+    justify-content: flex-end;
+    padding: 0 20px;
+  }
+
+  .cabecalho__telefone {
+    display: none;
+  }
+
+  .cabecalho__contato .cabecalho__whatsapp {
+    padding: 8px 14px;
+  }
+
+  .menu-botao {
+    display: flex;
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--altura-cabecalho);
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 24px;
+    background: rgba(14, 18, 20, 0.97);
+  }
+
+  .menu--aberto {
+    display: flex;
+  }
+
+  .bloco-lateral,
+  .trilho {
+    display: none;
+  }
+
+  .titulo-secao {
+    font-size: 24px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* 9. Movimento reduzido
+   ========================================================================== */
+/* Em telas muito estreitas, o botão do cabeçalho mostra só o ícone */
+@media (max-width: 520px) {
+  .cabecalho__whatsapp-texto {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cabecalho__contato .cabecalho__whatsapp {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+}
