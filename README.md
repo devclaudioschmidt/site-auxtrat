@@ -10,12 +10,13 @@ pages/
   estacoes-de-tratamento-de-agua.html   estações de tratamento de água
   canal-desinfeccao-uvc-alta-vazao.html canal aberto UV-C (alta vazão)
   captacao-agua-da-chuva-first-flush.html First Flush (água da chuva)
+  filtros-industriais.html              filtros industriais (usa só o CSS compartilhado)
   esterilizador-uvc-modelo-t.html       página do produto (tema escuro)
   tecnologia-uvc.html                   "O que é UV-C?" (ainda no tema claro)
 css/
   base.css                              reset e rodapé, usados por todas as páginas
   tema-escuro.css                       cores, cabeçalho, botões e cartões das páginas escuras
-  pagina-produto.css                    comum às páginas de produto (abertura, etapas, tabelas, moldura de foto e bloco texto + foto `.bloco-foto`)
+  pagina-produto.css                    comum às páginas de produto (abertura, etapas, tabelas, moldura de foto, bloco texto + foto `.bloco-foto` e galeria `.galeria`)
   pages/
     estacoes-de-tratamento-de-agua.css  só da página das estações
     index.css                           só da página inicial
@@ -31,6 +32,7 @@ js/
     formulario.js                       validação do formulário de contato
 img/canal-aberto/                       fotos e esquema do canal aberto
 img/first-flush/                        fotos, desenhos e dimensional do First Flush
+img/filtros-industriais/                fotos dos filtros industriais
 img/eta/                                fotos das estações de tratamento
 img/                                    logos, banners, desenhos do modelo T e figuras do manual
 ```
@@ -60,7 +62,7 @@ img/                                    logos, banners, desenhos do modelo T e f
 
 1. Criar `pages/nome-da-pagina.html`, usando `../` nos caminhos para `css/`, `js/`, `img/` e `index.html`.
 2. Criar `css/pages/nome-da-pagina.css`.
-3. Em página de produto, usar `estacoes-de-tratamento-de-agua.html` como modelo e carregar `css/pagina-produto.css`.
+3. Em página de produto, usar `estacoes-de-tratamento-de-agua.html` como modelo e carregar `css/pagina-produto.css`. O arquivo em `css/pages/` só é necessário se a página tiver estilos próprios; sem ele, a página carrega apenas `base.css`, `tema-escuro.css` e `pagina-produto.css`.
 4. Atualizar os links que apontam para o site antigo.
 
 ## Pendências conhecidas
