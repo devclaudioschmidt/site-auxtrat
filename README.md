@@ -8,15 +8,17 @@ Como abrir: no VS Code, *Arquivo → Abrir pasta* → esta pasta. Instale a exte
 index.html                              página inicial
 pages/
   estacoes-de-tratamento-de-agua.html   estações de tratamento de água
+  canal-desinfeccao-uvc-alta-vazao.html canal aberto UV-C (alta vazão)
   esterilizador-uvc-modelo-t.html       página do produto (tema escuro)
   tecnologia-uvc.html                   "O que é UV-C?" (ainda no tema claro)
 css/
   base.css                              reset e rodapé, usados por todas as páginas
   tema-escuro.css                       cores, cabeçalho, botões e cartões das páginas escuras
-  pagina-produto.css                    comum às páginas de produto
+  pagina-produto.css                    comum às páginas de produto (abertura, etapas, tabelas, moldura de foto e bloco texto + foto `.bloco-foto`)
   pages/
     estacoes-de-tratamento-de-agua.css  só da página das estações
     index.css                           só da página inicial
+    canal-desinfeccao-uvc-alta-vazao.css canal aberto UV-C
     esterilizador-uvc-modelo-t.css      só da página do produto
     tecnologia-uvc.css                  só da página "O que é UV-C?"
 js/
@@ -25,6 +27,7 @@ js/
     solucoes.js                         mostra uma área de "Soluções" por vez
     carrossel.js                        imagem e texto da abertura
     formulario.js                       validação do formulário de contato
+img/canal-aberto/                       fotos e esquema do canal aberto
 img/eta/                                fotos das estações de tratamento
 img/                                    logos, banners, desenhos do modelo T e figuras do manual
 ```

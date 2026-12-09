@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Auxtrat · produto: Uvtrat canal aberto (alta vazão)
+   Depende de base.css, tema-escuro.css e pagina-produto.css (que traz o bloco texto + foto).
+
+   Índice
+   1. Esquema e título
+   2. Galeria de instalações
+   3. Desenhos
+   4. Responsivo (até 900px)
+   ========================================================================== */
+
+/* 1. Esquema e título
+   ========================================================================== */
+/* "UV-C" não se divide entre duas linhas no título */
+.sem-quebra {
+  white-space: nowrap;
+}
+
+/* O desenho tem fundo claro */
+.esquema {
+  align-self: center;
+  width: 100%;
+  max-width: 960px;
+  margin: 0;
+}
+
+.esquema__imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--cor-fundo-imagem);
+}
+
+/* 2. Galeria de instalações
+   ========================================================================== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.galeria__imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda);
+}
+
+/* 3. Desenhos
+   ========================================================================== */
+.tabela--desenhos th:first-child {
+  width: 46%;
+}
+
+/* 4. Responsivo (até 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+}
