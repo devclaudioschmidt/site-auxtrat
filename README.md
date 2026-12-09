@@ -13,6 +13,7 @@ pages/
   filtros-industriais.html              filtros industriais (usa só o CSS compartilhado)
   reuso-de-agua.html                    estações de reúso de água (ETR; usa só o CSS compartilhado)
   camara-fechada-cz-multilampadas.html  câmara UV-C fechada C/Z (usa só o CSS compartilhado)
+  esterilizadores-uvc-modelo-cz.html    esterilizador UV-C C/Z monolâmpada (usa só o CSS compartilhado)
   esterilizador-uvc-modelo-t.html       página do produto (tema escuro)
   tecnologia-uvc.html                   "O que é UV-C?" (ainda no tema claro)
 css/
@@ -37,6 +38,7 @@ img/first-flush/                        fotos, desenhos e dimensional do First F
 img/filtros-industriais/                fotos dos filtros industriais
 img/reuso-de-agua/                      fotos das estações de reúso
 img/camara-fechada/                     fotos e desenho da câmara UV-C fechada
+img/esterilizador-cz/                  fotos do esterilizador UV-C C/Z monolâmpada
 img/eta/                                fotos das estações de tratamento
 img/                                    logos, banners, desenhos do modelo T e figuras do manual
 ```
