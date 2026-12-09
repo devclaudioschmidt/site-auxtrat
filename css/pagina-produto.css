@@ -466,6 +466,11 @@
   border-radius: 2px;
 }
 
+/* Desenho com fundo transparente: ganha um fundo claro */
+.bloco-foto__imagem--fundo-claro {
+  background: var(--cor-fundo-imagem);
+}
+
 .bloco-foto__legenda {
   margin-top: 14px;
   color: var(--cor-texto-discreto);
