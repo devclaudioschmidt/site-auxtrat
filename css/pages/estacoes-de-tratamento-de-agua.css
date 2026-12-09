@@ -41,13 +41,6 @@
 
 /* 4. Ficha técnica
    ========================================================================== */
-.ficha__figura {
-  align-self: center;
-  width: 100%;
-  max-width: 560px;
-  margin: 0;
-}
-
 .tabela--etac {
   min-width: 860px;
 }

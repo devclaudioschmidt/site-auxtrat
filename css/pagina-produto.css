@@ -102,6 +102,10 @@
   gap: 14px;
 }
 
+.acoes--centralizadas {
+  justify-content: center;
+}
+
 .indicadores {
   display: flex;
   flex-wrap: wrap;
@@ -280,8 +284,21 @@
   font-weight: 700;
 }
 
+/* Tabela de desenhos para download: a primeira coluna é a mais larga */
+.tabela--desenhos th:first-child {
+  width: 46%;
+}
+
 /* 8. Moldura de foto
    ========================================================================== */
+/* Figura centralizada dentro de uma seção de conteúdo */
+.ficha__figura {
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+}
+
 .moldura {
   position: relative;
   box-sizing: border-box;

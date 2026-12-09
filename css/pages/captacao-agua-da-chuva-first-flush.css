@@ -1,0 +1,18 @@
+/* ==========================================================================
+   Auxtrat · produto: First Flush (captação de água da chuva)
+   Depende de base.css, tema-escuro.css e pagina-produto.css.
+
+   Índice
+   1. Tabela de dimensões
+   ========================================================================== */
+
+/* 1. Tabela de dimensões
+   ========================================================================== */
+.tabela--dimensional {
+  min-width: 640px;
+}
+
+/* As cotas D e d são diferentes: o cabeçalho mantém a caixa original */
+.tabela--dimensional thead th {
+  text-transform: none;
+}
