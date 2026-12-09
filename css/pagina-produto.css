@@ -11,8 +11,9 @@
    6. Chamada final
    7. Tabelas
    8. Moldura de foto
-   9. Responsivo (até 900px)
-   10. Movimento reduzido
+   9. Texto com foto
+   10. Responsivo (até 900px)
+   11. Movimento reduzido
    ========================================================================== */
 
 /* 1. Menu
@@ -180,10 +181,6 @@
   flex-basis: 240px;
 }
 
-.informacao--larga {
-  flex-basis: 340px;
-}
-
 .informacao__titulo {
   margin: 0;
   color: var(--cor-titulo);
@@ -349,7 +346,82 @@
     0 0 32px rgba(3, 196, 235, 0.12);
 }
 
-/* 9. Responsivo (até 900px)
+/* 9. Texto com foto
+   ========================================================================== */
+.bloco-foto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+/* Alterna o lado da foto */
+.bloco-foto--invertida {
+  flex-direction: row-reverse;
+}
+
+.bloco-foto__texto,
+.bloco-foto__figura {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.bloco-foto__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.titulo-secao--bloco {
+  font-size: 30px;
+  letter-spacing: 0.12em;
+}
+
+.bloco-foto__paragrafo {
+  margin: 0;
+  color: var(--cor-texto-corpo);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.bloco-foto__aplicacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bloco-foto__aplicacao {
+  padding: 8px 14px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto-claro);
+  font-size: 13px;
+}
+
+.bloco-foto__figura {
+  margin: 0;
+}
+
+/* A foto aparece inteira, sem cortes */
+.bloco-foto__imagem {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.bloco-foto__legenda {
+  margin-top: 14px;
+  color: var(--cor-texto-discreto);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* 10. Responsivo (até 900px)
    ========================================================================== */
 @media (max-width: 900px) {
   .abertura__conteudo {
@@ -360,9 +432,13 @@
     font-size: 34px;
     letter-spacing: 0.06em;
   }
+
+  .bloco-foto {
+    gap: 32px;
+  }
 }
 
-/* 10. Movimento reduzido
+/* 11. Movimento reduzido
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .moldura {
